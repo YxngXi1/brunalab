@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Scan the HTML pages at the project root for class names. */
+@source "../*.html";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-navy: #14284b;
+  --color-navy-dark: #0d1d38;
+  --color-red: #9e2a3a;
+  --color-beige: #efe9e1;
+  --color-paper: #f9f7f3;
+  --color-stone: #ddd5ca;
+  --color-card: #d8d0c5;
+  --color-field: #c9bfb2;
+  --color-ink: #1f2328;
+  --color-muted: #5f5a54;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1080px;
+  padding-inline: 1.25rem;
+}
+
+@layer base {
+  html {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Header navigation */
+  .nav-link {
+    @apply relative text-[15px] text-white/90 hover:text-white;
+  }
+  .nav-link[aria-current="page"] {
+    @apply font-semibold text-white;
+  }
+  .nav-link[aria-current="page"]::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-[10px] h-[2px] bg-red;
+  }
+
+  /* Beige page intro used on every inner page */
+  .page-hero {
+    @apply border-b border-stone bg-beige pt-12 pb-12 md:pt-[72px] md:pb-[80px];
+  }
+  .eyebrow {
+    @apply text-[12px] font-semibold uppercase tracking-[0.12em] text-red;
+  }
+  .page-title {
+    @apply mt-3 font-serif text-[32px] leading-[1.15] font-semibold text-navy md:mt-4 md:text-[48px];
+  }
+  .lead {
+    @apply mt-4 max-w-[680px] text-[16px] leading-[1.6] text-muted md:text-[18px];
+  }
+
+  /* Section title with the short red bar above it */
+  .section-title {
+    @apply font-serif text-[26px] leading-tight font-semibold text-navy md:text-[32px];
+  }
+  .section-title::before {
+    content: "";
+    @apply mb-5 block h-[3px] w-8 bg-red;
+  }
+
+  /* Actions */
+  .btn-primary {
+    @apply inline-block bg-navy px-6 py-3.5 text-[15px] font-medium text-white hover:bg-navy-dark;
+  }
+  .link-arrow {
+    @apply text-[15px] font-medium text-red hover:underline;
+  }
+
+  /* Image placeholder blocks */
+  .placeholder {
+    @apply flex items-center justify-center bg-stone px-4 text-center text-[12px] text-[#7a7168];
+  }
+
+  /* Lists with an em-dash marker */
+  .dash-list li {
+    @apply relative pl-[18px] text-[15px] leading-[1.6] text-muted;
+  }
+  .dash-list li::before {
+    content: "—";
+    @apply absolute left-0;
+  }
+
+  /* Publication entries */
+  .pub-title {
+    @apply font-serif text-[18px] leading-snug font-semibold text-navy md:text-[19px];
+  }
+  .pub-authors {
+    @apply mt-1.5 text-[14px] leading-[1.6] text-muted;
+  }
+  .pub-journal {
+    @apply mt-0.5 font-serif text-[14px] italic text-ink;
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply block text-[13px] font-medium text-ink;
+  }
+  .field {
+    @apply mt-2 block w-full border border-field bg-white px-3 py-2.5 text-[15px] focus:border-navy focus:outline-none;
+  }
+}
