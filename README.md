@@ -43,5 +43,4 @@ There is no server, so "Send message" opens the visitor's email app with the mes
 
 - [ ] Replace the image placeholders with real images and photos.
 - [ ] Fill in or remove the four "Name Here" lab member cards in `team.html`.
-- [ ] Point "View on ResearchGate" (`publications.html`) at her profile; it currently runs a search.
 - [ ] Check the details from the design that weren't verified online: email, Room 527, MSc/BSc, and the full author list of the 2024 paper.
